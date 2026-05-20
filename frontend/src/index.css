@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-flipkart-bg text-flipkart-text;
+  }
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded font-medium transition-all duration-200 shadow-sm hover:shadow-md;
+  }
+  .btn-yellow {
+    @apply bg-flipkart-yellow hover:bg-yellow-500 text-white px-4 py-2 rounded font-medium transition-all duration-200 shadow-sm;
+  }
+  .btn-green {
+    @apply bg-flipkart-green hover:bg-green-600 text-white px-4 py-2 rounded font-medium transition-all duration-200 shadow-sm;
+  }
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-50 text-gray-800 px-4 py-2 rounded font-medium transition-all border border-gray-300;
+  }
+  .card {
+    @apply bg-white rounded shadow-card hover:shadow-card-hover transition-shadow duration-200 p-4;
+  }
+  .input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-primary-400 focus:border-primary-400 outline-none transition-all text-sm;
+  }
+  .fk-navbar {
+    @apply bg-primary-500 sticky top-0 z-50 shadow-navbar;
+  }
+  .fk-section-title {
+    @apply text-xl font-bold text-flipkart-text;
+  }
+  .fk-badge-rating {
+    @apply inline-flex items-center gap-0.5 bg-green-600 text-white text-xs px-1.5 py-0.5 rounded font-semibold;
+  }
+  .fk-discount {
+    @apply text-green-600 text-sm font-medium;
+  }
+  .fk-mrp {
+    @apply text-flipkart-subtext line-through text-sm;
+  }
+  .fk-price {
+    @apply text-flipkart-text font-bold text-lg;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Flipkart assured badge */
+  .fk-assured {
+    @apply inline-flex items-center gap-1 text-xs font-semibold;
+    color: #2874f0;
+  }
+  .fk-assured::before {
+    content: '✓';
+    @apply text-flipkart-yellow font-bold;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply bg-gray-200 rounded animate-pulse;
+  }
+}
