@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: nectaragrow-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 8080
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nectaragrow-db
+          property: connectionString
+      - key: SECRET_KEY
+        value: nectaragrow-super-secret-key-for-jwt-2024-production
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: CORS_ORIGINS
+        value: https://nectaragrow-frontend.onrender.com
+
+  - type: web
+    name: nectaragrow-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    plan: free
+    envVars:
+      - key: VITE_API_URL
+        value: https://nectaragrow-backend.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+databases:
+  - name: nectaragrow-db
+    databaseName: nectaragrow
+    user: postgres
+    plan: free
